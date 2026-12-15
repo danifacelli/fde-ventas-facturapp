@@ -1,0 +1,58 @@
+WARNING | Entrada inválida: [{'campo': 'mensaje', 'problema': 'String should have at least 3 characters'}, {'campo': 'celular', 'problema': "String should match pattern '^\\+\\d{10,15}$'"}]
+== Ejecución 1: consulta válida ==
+{
+  "ok": true,
+  "etapa": "OK",
+  "salida": {
+    "intencion": "precio",
+    "prospecto": {
+      "empresa": null,
+      "rut": null,
+      "rubro": "almacén",
+      "comprobantes_mes": 15,
+      "es_empresa_nueva": null
+    },
+    "respuesta_sugerida": "¡Hola! Ya te paso la información del precio. ¿Cómo se llama tu empresa y cuál es su RUT?",
+    "requiere_humano": false,
+    "confianza": 0.99,
+    "plan_sugerido": "hasta_20",
+    "datos_faltantes": [
+      "empresa",
+      "rut"
+    ]
+  },
+  "intentos": 1,
+  "tokens_entrada": 1352,
+  "tokens_salida": 225,
+  "costo_usd": 0.000248,
+  "latencia_ms": 2664,
+  "proveedor": "openai",
+  "modelo": "gpt-6-luna",
+  "plan": "pago",
+  "version_prompt": "sistema_v1"
+}
+
+== Ejecución 2: entrada inválida (no gasta tokens) ==
+{
+  "ok": false,
+  "etapa": "VALIDACION_ENTRADA",
+  "errores": [
+    {
+      "campo": "mensaje",
+      "problema": "String should have at least 3 characters"
+    },
+    {
+      "campo": "celular",
+      "problema": "String should match pattern '^\\+\\d{10,15}$'"
+    }
+  ],
+  "intentos": 0,
+  "tokens_entrada": 0,
+  "tokens_salida": 0,
+  "costo_usd": 0.0,
+  "latencia_ms": 0,
+  "proveedor": "openai",
+  "modelo": "gpt-6-luna",
+  "plan": "pago",
+  "version_prompt": "sistema_v1"
+}

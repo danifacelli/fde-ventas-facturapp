@@ -30,7 +30,7 @@ Con uv:
 
 ```bash
 uv sync
-uv run pytest                          # 38 pruebas, no necesitan clave
+uv run pytest                          # 39 pruebas, no necesitan clave
 uv run python src/demo_reintento.py    # el reintento, con un modelo simulado
 uv run python src/motor.py             # una consulta válida y una inválida
 uv run python src/medir.py             # las 5 consultas y la tabla de medición
@@ -99,6 +99,10 @@ Todo lo que se puede calcular lo calcula el código: el plan según los comproba
 faltan pedir y si el RUT es válido.
 Así un error del modelo no termina en un plan mal asignado.
 
+Si el mensaje no es sobre FacturApp, la respuesta también la pone el código, con un texto fijo
+de `config.toml`. Lo agregué después de medir: un modelo clasificó bien una receta de cocina
+como fuera de tema y la contestó igual.
+
 El celular no se le manda al modelo. El log de llamadas guarda la medición, no el mensaje.
 
 ## Cuando algo falla
@@ -125,3 +129,13 @@ La meta es el KPI técnico de la PE1: responder en 10 segundos o menos.
 
 Las consultas están redactadas a partir de lo que contó soporte.
 No llevan datos de clientes reales.
+
+Resultado del 15/12/2026, con precios de lista de cada proveedor:
+
+| Proveedor | Modelo | Validadas | Tokens promedio (entrada / salida) | Costo USD promedio | Latencia ms promedio | Latencia ms más alta |
+|---|---|---|---|---|---|---|
+| OpenAI (el elegido) | gpt-6-luna | 5 de 5 | 1352 / 330 | 0.000300 | 2836 | 3747 |
+| Anthropic | claude-haiku-5-5 | 5 de 5 | 2067 / 556 | 0.000485 | 2938 | 4201 |
+
+Las dos cumplen la meta de 10 segundos. El detalle, con la respuesta de cada consulta, está en
+`resultados/medicion_openai.md` y `resultados/medicion_anthropic.md`.

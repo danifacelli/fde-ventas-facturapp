@@ -24,6 +24,7 @@ from pydantic import (
 from configuracion import CONFIG
 
 LIMITES_PLAN = CONFIG["planes"]["limites"]  # comprobantes por mes de cada franja
+RESPUESTA_FUERA_DE_TEMA = CONFIG["respuestas"]["fuera_de_tema"]
 
 # Un monto o un porcentaje en la respuesta: "$ 990", "USD 20", "10 %", "500 pesos".
 PATRON_MONTO = re.compile(r"\$|\d\s*%|\b(usd|uyu|pesos|d[oó]lares)\b", re.IGNORECASE)
@@ -128,6 +129,10 @@ class Salida(BaseModel):
                                  "requiere_humano debe ser true")
             if self.confianza < 0.6:
                 raise ValueError("si la confianza es menor a 0.6, requiere_humano debe ser true")
+        # Fuera de tema: la respuesta la pone el código. Midiendo, un modelo clasificó bien
+        # una receta de cocina como "otra" y la contestó igual.
+        if self.intencion == Intencion.otra:
+            self.respuesta_sugerida = RESPUESTA_FUERA_DE_TEMA
         return self
 
     # --- Lo que calcula el código, no el modelo ---------------------------------

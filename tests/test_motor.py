@@ -99,6 +99,12 @@ def test_rut_tiene_que_tener_12_digitos():
         Salida(**salida(prospecto={"rut": "21.999.999.0010"}))
 
 
+def test_fuera_de_tema_no_usa_el_texto_del_modelo():
+    receta = "¡Sí! Mezclá 500 g de harina con sal, grasa y agua tibia, y freí las tortas."
+    s = Salida(**salida(intencion="otra", respuesta_sugerida=receta))
+    assert "harina" not in s.respuesta_sugerida and "FacturApp" in s.respuesta_sugerida
+
+
 # --- Lo que calcula el código ----------------------------------------------------
 @pytest.mark.parametrize("cantidad, plan", [
     (1, "hasta_5"), (5, "hasta_5"), (6, "hasta_10"), (10, "hasta_10"),

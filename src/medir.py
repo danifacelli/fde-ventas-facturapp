@@ -50,7 +50,8 @@ def medir(proveedor: str) -> dict:
         filas.append({"n": numero, "tipo": tipo, "ok": r["ok"], "detalle": detalle(r),
                       "t_in": r["tokens_entrada"], "t_out": r["tokens_salida"],
                       "costo": r["costo_usd"], "latencia": r["latencia_ms"],
-                      "intentos": r["intentos"]})
+                      "intentos": r["intentos"],
+                      "respuesta": r["salida"]["respuesta_sugerida"] if r["ok"] else ""})
         print(f"[{proveedor}] {numero}. {tipo}: ok={r['ok']} {detalle(r)} | "
               f"{r['tokens_entrada']}/{r['tokens_salida']} tokens | "
               f"{r['costo_usd']} USD | {r['latencia_ms']} ms")
@@ -82,6 +83,9 @@ def tabla_detallada(m: dict) -> str:
                       f"| {f['intentos']} |")
     lineas.append(f"| | **Promedio** | | | {m['t_in']:.0f} / {m['t_out']:.0f} "
                   f"| {m['costo']:.6f} | {m['latencia']:.0f} | |")
+    lineas.append("")
+    lineas.append("Respuestas sugeridas:")
+    lineas.extend(f"{f['n']}. {f['respuesta'] or '(sin respuesta)'}" for f in m["filas"])
     lineas.append("")
     lineas.append(f"- Consultas validadas: {m['validadas']} de {len(m['filas'])}")
     if m["validadas"] == 0:

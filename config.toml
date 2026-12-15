@@ -3,7 +3,7 @@
 
 # Proveedor activo: openai, anthropic, google o groq.
 # También se elige al correr:  uv run python src/motor.py --proveedor google
-proveedor = "groq"
+proveedor = "openai"
 
 [motor]
 max_reintentos_validacion = 1    # la consigna pide un solo reintento
@@ -22,6 +22,11 @@ meta_latencia_ms = 10000
 # Franjas de comprobantes por mes de la lista de precios. Más que el último límite es "ilimitado".
 # El plan lo calcula el código con estos límites, no el modelo.
 limites = [5, 10, 20]
+
+[respuestas]
+# Si el mensaje no es sobre FacturApp (o es solo un saludo), no se usa el texto del modelo.
+# En la medición, un modelo validó la salida y contestó una receta de cocina.
+fuera_de_tema = "¡Hola! Por este número atendemos consultas de FacturApp, el sistema de facturación de FATE Sistemas. ¿En qué te puedo ayudar con el sistema?"
 
 # --- Un bloque por proveedor -----------------------------------------------------
 # precio_entrada y precio_salida: USD por millón de tokens, tarifa del plan PAGO.

@@ -1,0 +1,70 @@
+WARNING | Intento 1: falló el campo 'intencion': Input should be 'precio', 'que_incluye', 'modulo', 'tecnica', 'hablar_con_persona' or 'otra'
+WARNING | Intento 1: falló el campo 'respuesta_sugerida': Value error, no puede incluir montos ni porcentajes: el precio sale de la lista
+WARNING | Intento 1: falló el campo 'confianza': Input should be less than or equal to 1
+WARNING | Intento 1: falló el campo 'intencion': Input should be 'precio', 'que_incluye', 'modulo', 'tecnica', 'hablar_con_persona' or 'otra'
+WARNING | Intento 1: falló el campo 'respuesta_sugerida': Value error, no puede incluir montos ni porcentajes: el precio sale de la lista
+WARNING | Intento 1: falló el campo 'confianza': Input should be less than or equal to 1
+WARNING | Intento 2: falló el campo 'intencion': Input should be 'precio', 'que_incluye', 'modulo', 'tecnica', 'hablar_con_persona' or 'otra'
+WARNING | Intento 2: falló el campo 'respuesta_sugerida': Value error, no puede incluir montos ni porcentajes: el precio sale de la lista
+WARNING | Intento 2: falló el campo 'confianza': Input should be less than or equal to 1
+== Caso A: falla el primer intento y el reintento lo corrige ==
+{
+  "ok": true,
+  "etapa": "OK",
+  "salida": {
+    "intencion": "precio",
+    "prospecto": {
+      "empresa": null,
+      "rut": null,
+      "rubro": "almacén",
+      "comprobantes_mes": 15,
+      "es_empresa_nueva": null
+    },
+    "respuesta_sugerida": "¡Hola! Te paso el precio en un momento. ¿Me decís el nombre de la empresa y el RUT?",
+    "requiere_humano": false,
+    "confianza": 0.9,
+    "plan_sugerido": "hasta_20",
+    "datos_faltantes": [
+      "empresa",
+      "rut"
+    ]
+  },
+  "intentos": 2,
+  "tokens_entrada": 1800,
+  "tokens_salida": 240,
+  "costo_usd": 0.0003,
+  "latencia_ms": 1,
+  "proveedor": "openai",
+  "modelo": "gpt-6-luna",
+  "plan": "pago",
+  "version_prompt": "sistema_v1"
+}
+
+== Caso B: falla dos veces y devuelve un error estructurado ==
+{
+  "ok": false,
+  "etapa": "VALIDACION_SALIDA",
+  "errores": [
+    {
+      "campo": "intencion",
+      "problema": "Input should be 'precio', 'que_incluye', 'modulo', 'tecnica', 'hablar_con_persona' or 'otra'"
+    },
+    {
+      "campo": "respuesta_sugerida",
+      "problema": "Value error, no puede incluir montos ni porcentajes: el precio sale de la lista"
+    },
+    {
+      "campo": "confianza",
+      "problema": "Input should be less than or equal to 1"
+    }
+  ],
+  "intentos": 2,
+  "tokens_entrada": 1800,
+  "tokens_salida": 240,
+  "costo_usd": 0.0003,
+  "latencia_ms": 0,
+  "proveedor": "openai",
+  "modelo": "gpt-6-luna",
+  "plan": "pago",
+  "version_prompt": "sistema_v1"
+}
