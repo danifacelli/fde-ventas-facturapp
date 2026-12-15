@@ -3,9 +3,8 @@
 Agente de ventas por WhatsApp para FacturApp, el sistema de facturación de FATE Sistemas.
 Es mi proyecto del curso Forward Deployed Engineer de Coderhouse y crece en cada preentrega.
 
-Hoy las consultas de venta las contesta soporte, entre un caso y otro.
-La respuesta puede demorar horas y no queda anotado a quién se le pasó precio.
-El agente contesta en el momento y deja la ficha de cada interesado.
+Hoy las consultas de venta las atiende el equipo de soporte, junto con los casos de soporte.
+El agente contesta en el momento y deja armada la ficha de cada interesado.
 
 ## Estado: Preentrega 2 (etiqueta `pe2`)
 
