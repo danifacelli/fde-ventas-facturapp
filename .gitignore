@@ -1,0 +1,19 @@
+# Secretos: nunca al repositorio
+.env
+
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.py[oc]
+.pytest_cache/
+
+# Log de llamadas reales (se genera al correr el motor)
+resultados/llamadas.jsonl
+
+# Entregables del curso: llevan nombres de personas del equipo
+docs/FDE_PE*
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
