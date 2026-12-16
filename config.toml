@@ -27,6 +27,8 @@ limites = [5, 10, 20]
 # Si el mensaje no es sobre FacturApp (o es solo un saludo), no se usa el texto del modelo.
 # En la medición, un modelo validó la salida y contestó una receta de cocina.
 fuera_de_tema = "¡Hola! Por este número atendemos consultas de FacturApp, el sistema de facturación de FATE Sistemas. ¿En qué te puedo ayudar con el sistema?"
+# Si los documentos no alcanzan para contestar, tampoco se usa el texto del modelo.
+sin_evidencia = "Eso prefiero que te lo confirme alguien del equipo.\nYa les paso tu consulta y te escriben por acá."
 
 # --- Un bloque por proveedor -----------------------------------------------------
 # precio_entrada y precio_salida: USD por millón de tokens, tarifa del plan PAGO.
@@ -65,3 +67,29 @@ plan = "gratis"
 precio_entrada = 0.10
 precio_salida = 0.50
 # https://groq.com/pricing  ·  límites del plan gratuito: https://console.groq.com/docs/rate-limits
+
+# --- RAG (PE3) -------------------------------------------------------------------
+[rag]
+carpeta_docs = "docs_cliente"
+carpeta_chroma = "chroma_db"       # no se sube: se regenera con la ingesta
+coleccion = "facturapp"
+tamano_fragmento = 600             # caracteres por fragmento
+solapamiento = 60                  # caracteres que comparte con el fragmento anterior
+k = 4                              # fragmentos que llegan al prompt
+rrf_k = 60                         # constante de la fusión de rankings (RRF)
+modelo_embedding = "text-embedding-3-small"
+precio_embedding = 0.02            # USD por millón de tokens
+# https://developers.openai.com/api/docs/pricing
+prompt = "prompts/sistema_v2.txt"
+version_prompt = "sistema_v2"
+
+[roles]
+todos = ["interesado", "equipo"]
+# Quien escribe desde un número que no está en la lista es un interesado: ve solo lo público.
+por_defecto = "interesado"
+# Un documento que no declara roles en su encabezado lo ve solo este rol.
+sin_roles = "equipo"
+
+[roles.celulares]
+# Números del equipo de FATE. Los que están acá son de prueba.
+"+59899000002" = "equipo"

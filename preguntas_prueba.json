@@ -1,0 +1,10 @@
+[
+  {"id": 1, "tipo": "normal", "celular": "+59899000001", "pregunta": "¿El módulo de reparto funciona sin internet?", "documento": "modulo_reparto"},
+  {"id": 2, "tipo": "normal", "celular": "+59899000001", "pregunta": "¿Cuánto sale por mes el plan Estándar del servidor MCP?", "documento": "servidor_mcp"},
+  {"id": 3, "tipo": "normal", "celular": "+59899000001", "pregunta": "Si cuento la mercadería con el celular, ¿me cambia el stock?", "documento": "modulo_conteos"},
+  {"id": 4, "tipo": "normal", "celular": "+59899000001", "pregunta": "¿Cuánto demora pasarme a facturación electrónica?", "documento": "preguntas_frecuentes"},
+  {"id": 5, "tipo": "normal", "celular": "+59899000001", "pregunta": "Tengo una veterinaria, ¿tienen algo para llevar los socios y las mascotas?", "documento": "integraciones_y_rubros"},
+  {"id": 6, "tipo": "normal", "celular": "+59899000001", "pregunta": "¿Con cuántos días de aviso tengo que pedir la baja del servicio?", "documento": "terminos_y_condiciones"},
+  {"id": 7, "tipo": "sin_respuesta", "celular": "+59899000001", "pregunta": "¿FacturApp sirve para liquidar los sueldos de mis empleados?", "documento": null},
+  {"id": 8, "tipo": "sin_respuesta", "celular": "+59899000001", "pregunta": "¿Tienen un local en Montevideo para ir a ver el sistema?", "documento": null}
+]

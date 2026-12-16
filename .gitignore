@@ -10,6 +10,9 @@ __pycache__/
 # Log de llamadas reales (se genera al correr el motor)
 resultados/llamadas.jsonl
 
+# Base vectorial: se regenera con  uv run python src/ingesta.py
+chroma_db/
+
 # Entregables del curso: llevan nombres de personas del equipo
 docs/FDE_PE*
 
